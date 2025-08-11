@@ -20,4 +20,8 @@
   margin: 10px 0;
   display: flex;
   justify-content: center;
+  .ant-radio-button-checked {
+    background-color: #ee82ee !important;
+    color: white;
+  }
 }

@@ -30,29 +30,18 @@ function Kaiping() {
 
   useEffect(() => {
     let price = 0;
-    if (length === "5") {
-      price =
-        Number(length) +
-        thickness +
-        width +
-        multiple +
-        special +
-        packing +
-        pattern +
-        packingHeavy +
-        texture;
-    } else {
-      price =
-        length +
-        thickness +
-        width +
-        multiple +
-        special +
-        packing +
-        pattern +
-        packingHeavy +
-        texture;
-    }
+
+    price =
+      Number(length) +
+      thickness +
+      width +
+      multiple +
+      special +
+      packing +
+      pattern +
+      packingHeavy +
+      texture;
+
     if (price === InitialTotalPrice) {
       setReset(true);
     } else {

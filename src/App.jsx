@@ -4,6 +4,7 @@ import { Card, Col, Row } from "antd";
 import { Flex, Radio } from "antd";
 import Kaiping from "./components/kaiping";
 import Qiebian from "./components/qiebian";
+import Fentiao from "./components/fentiao";
 const tabListNoTitle = [
   {
     key: "kaiping235",
@@ -21,13 +22,14 @@ const tabListNoTitle = [
 const contentListNoTitle = {
   kaiping235: <Kaiping />,
   qiebian: <Qiebian />,
-  project: <p>project content</p>,
+  fentiao: <Fentiao />,
 };
 
 function App() {
   const [activeTabKey2, setActiveTabKey2] = useState("kaiping235");
 
   const onTab2Change = key => {
+    debugger;
     setActiveTabKey2(key);
   };
   const style = {

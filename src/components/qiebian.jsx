@@ -1,10 +1,12 @@
-import { Card, Col, Row } from "antd";
+import { Button, Card, Col, Row } from "antd";
 import { Flex, Radio } from "antd";
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 import "./kaiping.css";
 
-function Qiebian() {
-  const [thickness, setThickness] = useState(40);
+import CalculatePackage from "./calculatePackage";
+const InitialTotalPrice = 55;
+function Kaiping() {
+  const [thickness, setThickness] = useState(InitialTotalPrice);
   const [width, setWidth] = useState(0);
   const [length, setLength] = useState(0);
   const [multiple, setMultiple] = useState(0);
@@ -14,6 +16,7 @@ function Qiebian() {
   const [packingHeavy, setPackingHeavy] = useState(0);
   const [price, setPrice] = useState(0);
   const [texture, setTexture] = useState(0);
+  const [reset, setReset] = useState(true);
 
   const style = {
     display: "flex",
@@ -27,30 +30,23 @@ function Qiebian() {
 
   useEffect(() => {
     let price = 0;
-    if (length === "5") {
-      price =
-        Number(length) +
-        thickness +
-        width +
-        multiple +
-        special +
-        packing +
-        pattern +
-        packingHeavy +
-        texture;
-    } else {
-      price =
-        length +
-        thickness +
-        width +
-        multiple +
-        special +
-        packing +
-        pattern +
-        packingHeavy +
-        texture;
-    }
 
+    price =
+      Number(length) +
+      thickness +
+      width +
+      multiple +
+      special +
+      packing +
+      pattern +
+      packingHeavy +
+      texture;
+
+    if (price === InitialTotalPrice) {
+      setReset(true);
+    } else {
+      setReset(false);
+    }
     setPrice(price);
   }, [
     thickness,
@@ -78,16 +74,44 @@ function Qiebian() {
       texture;
 
     setPrice(price);
+    setReset(true);
   }, []);
+
+  useEffect(() => {}, [packingHeavy]);
+  const handleRest = () => {
+    if (reset) return;
+    setLength(0);
+    setThickness(55);
+    setWidth(0);
+    setMultiple(0);
+    setSpecial(0);
+    setPattern(0);
+    setPacking(0);
+    setPackingHeavy(0);
+    setTexture(0);
+  };
+
+  const getPackageInfo = values => {
+    console.log("Received values of form: ", values);
+    setPackingHeavy(values);
+  };
   return (
     <>
+      <div className="price">
+        单价：{price}
+        <Button type="primary" className="reset" onClick={handleRest}>
+          {reset ? "已重置" : "重置"}
+        </Button>
+      </div>
       <Radio.Group
+        block
         options={options}
+        optionType="button"
+        buttonStyle="solid"
         value={texture}
         onChange={e => setTexture(e.target.value)}
+        className="texture"
       />
-      <p className="price">单价：{price}</p>
-
       <Row gutter={10}>
         <Col span={3}>
           <Card title="开平厚度(mm)" variant="borderless">
@@ -98,14 +122,10 @@ function Qiebian() {
                 style={style}
                 onChange={e => setThickness(e.target.value)}
               >
-                <Radio.Button value={45}>0.5-2.0</Radio.Button>
-                <Radio.Button value={40}>2.1-11.9</Radio.Button>
-                <Radio.Button value={50}>12.0-14.0</Radio.Button>
-                <Radio.Button value={60}>14.1-16.0</Radio.Button>
-                <Radio.Button value={80}>16.1-18.0</Radio.Button>
-                <Radio.Button value={100}>18.1-20.0</Radio.Button>
-                <Radio.Button value={120}>20.1-22.0</Radio.Button>
-                <Radio.Button value={150}>22.1-25.0</Radio.Button>
+                <Radio.Button value={80}>0.5-2.0</Radio.Button>
+                <Radio.Button value={55}>2.1-11.9</Radio.Button>
+                <Radio.Button value={65}>12.0-14.0</Radio.Button>
+                <Radio.Button value={75}>14.1-16.0</Radio.Button>
               </Radio.Group>
             </Flex>
           </Card>
@@ -197,10 +217,9 @@ function Qiebian() {
           </Card>
         </Col>
         <Col span={3}>
-          <Card title="打包吨位" variant="borderless" type="inner">
+          <Card title="每包吨位" variant="borderless" type="inner">
             <Flex gap="middle">
               <Radio.Group
-                defaultValue="a"
                 buttonStyle="solid"
                 style={style}
                 value={packingHeavy}
@@ -211,6 +230,10 @@ function Qiebian() {
                 <Radio.Button value={0}>&gt;5吨</Radio.Button>
               </Radio.Group>
             </Flex>
+            <CalculatePackage
+              getPackageInfo={getPackageInfo}
+              packingHeavy={packingHeavy}
+            />
           </Card>
         </Col>
         <Col span={3}>
@@ -235,4 +258,4 @@ function Qiebian() {
   );
 }
 
-export default Qiebian;
+export default Kaiping;
